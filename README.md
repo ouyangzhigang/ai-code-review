@@ -24,7 +24,7 @@
 ## 📦 安装
 
 ```bash
-npm install -g @ouyangzhigang/ai-code-review
+npm install -g @lotus/ai-code-review
 ```
 
 

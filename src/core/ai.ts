@@ -123,7 +123,7 @@ export class AIOrchestrator {
 
   constructor() {
     const apiKey = getRequiredEnv('AIR_API_KEY');
-    const baseUrl = getOptionalEnv('AIR_BASE_URL', '');
+    const baseUrl = getOptionalEnv('AIR_BASE_URL', 'https://ai-gateway-oa.lexincloud.com/litellm');
     const modelName = getOptionalEnv('AIR_MODEL', 'glm-5');
 
     this.llm = new ChatOpenAI({
