@@ -1,0 +1,10 @@
+{
+  "watch": ["dist/cli.js"],
+  "exec": "node dist/cli.js",
+  "delay": "500ms",
+  "verbose": true,
+  "signal": "SIGTERM",
+  "env": {
+    "NODE_ENV": "development"
+  }
+}
