@@ -1,6 +1,6 @@
 {
   "name": "@ouyangzhigang/ai-code-review",
-  "version": "1.0.7",
+  "version": "1.0.9",
   "description": "By the AI to code review npm cli tool",
   "main": "dist/cli.js",
   "bin": {
@@ -12,11 +12,7 @@
     "README.md"
   ],
   "publishConfig": {
-    "access": "public",
-    "registry": "https://registry.npmjs.org",
-    "tag": "latest",
-    "scope": "@ouyangzhigang",
-    "distTag": "latest"
+    "access": "public"
   },
   "scripts": {
     "dev": "concurrently -k -p \"[{name}]\" -n \"build,run\" \"npm:dev:build\" \"npm:dev:run\"",

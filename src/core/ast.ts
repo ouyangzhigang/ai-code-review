@@ -107,6 +107,10 @@ export class AstExtractor {
       ClassMethod: (nodePath) => {
         this.handleFunction(nodePath, codeLines, adjustedChangedLines, blocks);
       },
+      ObjectMethod: (nodePath) => {
+        // Handle Vue Options API methods: data(), created(), computed properties, etc.
+        this.handleFunction(nodePath, codeLines, adjustedChangedLines, blocks);
+      },
       ArrowFunctionExpression: (nodePath) => {
         if (nodePath.parent.type === 'VariableDeclarator') {
           const parentNode = nodePath.parent as { loc?: { start: { line: number }; end: { line: number } } };
@@ -275,16 +279,31 @@ export class AstExtractor {
 
     // Use the last match (usually the main script block)
     const match = matches.at(-1);
-    if (!match) {
+    if (!match || !match[0]) {
       return { script: '', startLine: 0 };
     }
 
-    const matchIndex = vueContent.lastIndexOf(match[0]);
-    const beforeScript = vueContent.substring(0, matchIndex);
-    const startLine = beforeScript.split('\n').length;
-    const scriptContent = match[1]?.trim() ?? '';
+    // Calculate the exact line where script content starts
+    // Find the position of the closing > of <script> tag
+    const fullMatch = match[0];
+    const scriptTagEnd = fullMatch.indexOf('>') + 1;
+    const beforeContentInTag = fullMatch.substring(0, scriptTagEnd);
 
-    return { script: scriptContent, startLine: startLine + 1 };
+    // Get the position of this match in the original content
+    const matchIndex = vueContent.lastIndexOf(fullMatch);
+    const beforeScript = vueContent.substring(0, matchIndex);
+    const baseLineCount = beforeScript.split('\n').length;
+
+    // Count lines within the script tag before content
+    const linesInTagPrefix = beforeContentInTag.split('\n').length - 1;
+
+    // Script content starts at baseLineCount + linesInTagPrefix
+    const startLine = baseLineCount + linesInTagPrefix;
+
+    // Get script content (preserve original formatting, no trim)
+    const scriptContent = match[1] ?? '';
+
+    return { script: scriptContent, startLine };
   }
 
   private extractSvelteScript(svelteContent: string): { script: string; startLine: number } {

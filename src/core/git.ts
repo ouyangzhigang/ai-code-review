@@ -84,6 +84,59 @@ export class GitService {
     }
   }
 
+  /**
+   * Get all remote names in the repository
+   */
+  private getRemotes(): string[] {
+    try {
+      const output = execSync(`git -C "${this.baseDir}" remote`, {
+        encoding: 'utf-8',
+        stdio: 'pipe'
+      }).trim();
+      return output ? output.split('\n').map(r => r.trim()).filter(Boolean) : [];
+    } catch {
+      return [];
+    }
+  }
+
+  /**
+   * Check if a remote branch exists
+   */
+  private hasRemoteBranch(remote: string, branch: string): boolean {
+    try {
+      execSync(`git -C "${this.baseDir}" rev-parse --verify "${remote}/${branch}"`, {
+        encoding: 'utf-8',
+        stdio: 'pipe'
+      });
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  /**
+   * Resolve the best branch reference for comparison.
+   * If baseBranch is a simple name like "master", try to find its remote counterpart
+   * (e.g., origin/master) to compare against the original upstream state.
+   */
+  private resolveBaseBranchRef(baseBranch: string): string {
+    // If already has remote prefix (e.g., "origin/master"), use directly
+    if (baseBranch.includes('/')) {
+      return baseBranch;
+    }
+
+    // Try to find remote counterpart
+    const remotes = this.getRemotes();
+    for (const remote of remotes) {
+      if (this.hasRemoteBranch(remote, baseBranch)) {
+        return `${remote}/${baseBranch}`;
+      }
+    }
+
+    // Fallback to local branch if no remote found
+    return baseBranch;
+  }
+
   getDiffs(mode: DiffMode): FileDiff[] {
     try {
       const escapedBaseDir = this.escapeShellArg(this.baseDir);
@@ -95,7 +148,9 @@ export class GitService {
         if (!mode.baseBranch?.trim()) {
           throw new Error('baseBranch is required for branch-compare mode');
         }
-        const escapedBranch = this.escapeShellArg(mode.baseBranch);
+        // Resolve the base branch reference (prefer remote branch)
+        const resolvedBranch = this.resolveBaseBranchRef(mode.baseBranch);
+        const escapedBranch = this.escapeShellArg(resolvedBranch);
         const branchDiff = this.safeExec(
           `git -C "${escapedBaseDir}" diff "${escapedBranch}" --unified=3`
         );
@@ -193,7 +248,7 @@ export class GitService {
       if (!filePathMatch) continue;
 
       const rawPath = filePathMatch[1];
-      if (!SUPPORTED_EXTENSIONS.test(rawPath)) continue;
+      if (!rawPath || !SUPPORTED_EXTENSIONS.test(rawPath)) continue;
 
       const ext = path.extname(rawPath);
       const changedLines: number[] = [];
@@ -202,7 +257,10 @@ export class GitService {
       for (const line of lines) {
         const hunkMatch = line.match(/^@@ -\d+(?:,\d+)? \+(\d+)/);
         if (hunkMatch) {
-          currentLine = parseInt(hunkMatch[1], 10);
+          const lineNum = hunkMatch[1];
+          if (lineNum) {
+            currentLine = Number.parseInt(lineNum, 10);
+          }
           continue;
         }
 

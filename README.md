@@ -24,7 +24,7 @@
 ## 📦 安装
 
 ```bash
-npm install -g @lotus/ai-code-review
+npm install -g @ouyangzhigang/ai-code-review
 ```
 
 
@@ -57,6 +57,9 @@ export AIR_MODEL=deepseek-coder
 ### 2. 运行评审
 
 ```bash
+# 当前目录下评审未推送变更
+air
+
 # 评审指定目录的未推送变更
 air -d ./src
 
