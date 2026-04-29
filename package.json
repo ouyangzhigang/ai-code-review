@@ -1,6 +1,6 @@
 {
   "name": "@ouyangzhigang/ai-code-review",
-  "version": "1.0.12",
+  "version": "1.0.13",
   "description": "By the AI to code review npm cli tool",
   "main": "dist/cli.js",
   "bin": {
