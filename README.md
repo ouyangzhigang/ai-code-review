@@ -3,7 +3,7 @@
 > 🔍 **AI驱动的智能代码评审工具** — 让每一次代码提交都经过专业审视
 
 [![npm version](https://img.shields.io/npm/v/ai-code-review.svg)](https://www.npmjs.com/package/ai-code-review)
-[![License](https://img.shields.io/npm/l/ai-code-review.svg)](https://github.com/zaneouyang/ai-code-review)
+[![License](https://img.shields.io/npm/l/ai-code-review.svg)](https://github.com/ouyangzhigang/ai-code-review)
 [![Node Version](https://img.shields.io/node/v/ai-code-review.svg)](https://nodejs.org)
 
 ---
