@@ -51,8 +51,8 @@ export AIR_MODEL=deepseek-coder
 | 环境变量 | 必须 | 默认值 | 说明 |
 |----------|:----:|--------|------|
 | `AIR_API_KEY` | ✅ | — | API密钥（未设置将报错提示） |
-| `AIR_BASE_URL` | ❌ | `https://ai-gateway-oa.lexincloud.com/litellm` | API服务地址 |
-| `AIR_MODEL` | ❌ | `glm-5` | 使用的模型名称 |
+| `AIR_BASE_URL` | ❌ | `https://api.deepseek.com/v1` | API服务地址 |
+| `AIR_MODEL` | ❌ | `deepseek-coder` | 使用的模型名称 |
 
 ### 2. 运行评审
 
@@ -274,7 +274,7 @@ npm run typecheck
 
 ## 📝 License
 
-ISC License © 2024 [zaneouyang](https://github.com/zaneouyang)
+ISC License © 2024 [ouyangzhigang](https://github.com/ouyangzhigang)
 
 ---
 

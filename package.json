@@ -1,10 +1,10 @@
 {
   "name": "@ouyangzhigang/ai-code-review",
-  "version": "1.0.9",
+  "version": "1.0.12",
   "description": "By the AI to code review npm cli tool",
   "main": "dist/cli.js",
   "bin": {
-    "air": "./dist/cli.js"
+    "air": "dist/cli.js"
   },
   "files": [
     "package.json",
@@ -29,7 +29,7 @@
     "code",
     "review"
   ],
-  "author": "zaneouyang@lexin.com",
+  "author": "ouyangzhigang@live.com",
   "license": "ISC",
   "dependencies": {
     "@babel/parser": "^7.29.2",

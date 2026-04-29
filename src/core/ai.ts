@@ -123,8 +123,8 @@ export class AIOrchestrator {
 
   constructor() {
     const apiKey = getRequiredEnv('AIR_API_KEY');
-    const baseUrl = getOptionalEnv('AIR_BASE_URL', '');
-    const modelName = getOptionalEnv('AIR_MODEL', 'glm-5');
+    const baseUrl = getOptionalEnv('AIR_BASE_URL', 'https://api.deepseek.com/v1');
+    const modelName = getOptionalEnv('AIR_MODEL', 'deepseek-coder');
 
     this.llm = new ChatOpenAI({
       model: modelName,
